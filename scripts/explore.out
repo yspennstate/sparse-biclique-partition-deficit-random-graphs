@@ -1,0 +1,9 @@
+﻿exhaustive n=0: 1 graphs passed
+exhaustive n=1: 1 graphs passed
+exhaustive n=2: 2 graphs passed
+exhaustive n=3: 8 graphs passed
+exhaustive n=4: 64 graphs passed
+exhaustive n=5: 1024 graphs passed
+exhaustive n=6: 32768 graphs passed
+rational weighted-sum checks passed
+All checks passed; report written to checks.json

@@ -1,0 +1,85 @@
+﻿primary_REF independent hostile audit; slug op304_ref_cn0457_hostile_audit_2026_12_01
+EXACT n=0: graphs=1, bicliques=0, nonstars=0, graphs_with_tau<n-alpha=0, max_gap=0: PASS
+EXACT n=1: graphs=1, bicliques=0, nonstars=0, graphs_with_tau<n-alpha=0, max_gap=0: PASS
+EXACT n=2: graphs=2, bicliques=1, nonstars=0, graphs_with_tau<n-alpha=0, max_gap=0: PASS
+EXACT n=3: graphs=8, bicliques=6, nonstars=0, graphs_with_tau<n-alpha=0, max_gap=0: PASS
+EXACT n=4: graphs=64, bicliques=25, nonstars=3, graphs_with_tau<n-alpha=3, max_gap=1: PASS
+EXACT n=5: graphs=1024, bicliques=90, nonstars=25, graphs_with_tau<n-alpha=130, max_gap=1: PASS
+EXACT n=6: graphs=32768, bicliques=301, nonstars=130, graphs_with_tau<n-alpha=6730, max_gap=2: PASS
+FAMILIES [6], s=0: ordered_valid=1, distinct_unions=1; all edge-count coefficients <= Q^s: PASS
+FAMILIES [6], s=1: ordered_valid=130, distinct_unions=130; all edge-count coefficients <= Q^s: PASS
+FAMILIES [6], s=2: ordered_valid=900, distinct_unions=390; all edge-count coefficients <= Q^s: PASS
+FAMILIES [6], s=3: ordered_valid=630, distinct_unions=15; all edge-count coefficients <= Q^s: PASS
+OVERLAP examples: two shared vertices/zero shared edges are valid; one shared edge has wrong naive weight and is excluded before relaxation: PASS
+SHARPNESS: C4 has gap=1=e4/4; K3,3 has gap=2 but C4 packing=1: PASS
+PEEL adversary: deleting a star center creates another star; continued peeling: PASS
+RATIONAL Q chains, worst-q split ratios, at-most-r sum and all explicit constants: PASS
+FINITE n=1000 p=.2 k=100: ck=5.0947154, B=0.19102044, sum/F=1.2007793128, 1/(1-B)=1.23612517441: PASS
+FINITE n=2000 p=.1 k=240: ck=9.6984397, B=0.00044021664, sum/F=1.00037685152, 1/(1-B)=1.00044041052: PASS
+FINITE n=3000 p=.05 k=500: ck=11.440197, B=4.2816763e-5, sum/F=1.00003508426, 1/(1-B)=1.0000428186: PASS
+REGIMES: k=ceil(2 log(d)/p); finite d held constant is a diagnostic, not a sequence satisfying d->infinity. OUTSIDE is not a disproof.
+path | log10(n) | log(d) | ck | log(B) | log(F upper)/k | proposition | explicit
+d=50 | 8 | 3.912023 | 3.91202 | 1.5669727 | -1.0572019 | OUTSIDE | NO
+d=100 | 8 | 4.60517 | 4.605164 | 1.3629496 | -1.2203267 | OUTSIDE | NO
+d=1000 | 8 | 6.907755 | 6.907656 | 0.27663487 | -1.6257923 | OUTSIDE | NO
+d=exp(40) | 8 | INVALID p>=1
+d=loglog(n) | 8 | 1.069346 | 1.069346 | 0.60938848 | 0.23980541 | OUTSIDE | NO
+p=1/log(n) | 8 | 15.50721 | 14.08165 | -4.6727848 | -2.4273426 | PASS | NO
+p=n^-0.5 | 8 | 9.21034 | 9.208968 | -1.161693 | -1.9134347 | PASS | NO
+p=n^-0.9 | 8 | 1.842068 | 1.842068 | 1.3876913 | -0.30403609 | OUTSIDE | NO
+p=n^-0.99 | 8 | 0.1842068 | 0.1842068 | 0.82351117 | 1.998549 | OUTSIDE | NO
+d=50 | 16 | 3.912023 | 3.912023 | 1.5669688 | -1.0572018 | OUTSIDE | NO
+d=100 | 16 | 4.60517 | 4.60517 | 1.3629409 | -1.2203268 | OUTSIDE | NO
+d=1000 | 16 | 6.907755 | 6.907755 | 0.27652818 | -1.6257919 | OUTSIDE | NO
+d=exp(40) | 16 | INVALID p>=1
+d=loglog(n) | 16 | 1.282771 | 1.282771 | 0.89572271 | 0.05782995 | OUTSIDE | NO
+p=1/log(n) | 16 | 33.23474 | 31.79083 | -20.23148 | -3.1856014 | PASS | NO
+p=n^-0.5 | 16 | 18.42068 | 18.42068 | -8.2939631 | -2.6066212 | PASS | NO
+p=n^-0.9 | 16 | 3.684136 | 3.684136 | 1.6149447 | -0.99718326 | OUTSIDE | NO
+p=n^-0.99 | 16 | 0.3684136 | 0.3684136 | 0.074467566 | 1.3054018 | OUTSIDE | NO
+d=50 | 40 | 3.912023 | 3.912023 | 1.5669688 | -1.0572018 | OUTSIDE | NO
+d=100 | 40 | 4.60517 | 4.60517 | 1.3629409 | -1.2203268 | OUTSIDE | NO
+d=1000 | 40 | 6.907755 | 6.907755 | 0.27652818 | -1.6257919 | OUTSIDE | NO
+d=exp(40) | 40 | 40.0 | 40.0 | -27.547067 | -3.3820266 | PASS | YES
+d=loglog(n) | 40 | 1.509156 | 1.509156 | 1.1356019 | -0.10469774 | OUTSIDE | NO
+p=1/log(n) | 40 | 87.58049 | 86.11617 | -71.742401 | -4.1607007 | PASS | YES
+p=n^-0.5 | 40 | 46.0517 | 46.0517 | -33.176113 | -3.5229119 | PASS | YES
+p=n^-0.9 | 40 | 9.21034 | 9.21034 | -1.1630482 | -1.913474 | PASS | NO
+p=n^-0.99 | 40 | 0.921034 | 0.921034 | 0.37864916 | 0.38911111 | OUTSIDE | NO
+d=50 | 100 | 3.912023 | 3.912023 | 1.5669688 | -1.0572018 | OUTSIDE | NO
+d=100 | 100 | 4.60517 | 4.60517 | 1.3629409 | -1.2203268 | OUTSIDE | NO
+d=1000 | 100 | 6.907755 | 6.907755 | 0.27652818 | -1.6257919 | OUTSIDE | NO
+d=exp(40) | 100 | 40.0 | 40.0 | -27.547067 | -3.3820266 | PASS | YES
+d=loglog(n) | 100 | 1.693632 | 1.693632 | 1.2883671 | -0.2200228 | OUTSIDE | NO
+p=1/log(n) | 100 | 224.8193 | 223.341 | -206.18074 | -5.108199 | PASS | YES
+p=n^-0.5 | 100 | 115.1293 | 115.1293 | -99.504794 | -4.4392026 | PASS | YES
+p=n^-0.9 | 100 | 23.02585 | 23.02585 | -12.229704 | -2.8297647 | PASS | NO
+p=n^-0.99 | 100 | 2.302585 | 2.302585 | 1.5902435 | -0.52717963 | OUTSIDE | NO
+d=50 | 400 | 3.912023 | 3.912023 | 1.5669688 | -1.0572018 | OUTSIDE | NO
+d=100 | 400 | 4.60517 | 4.60517 | 1.3629409 | -1.2203268 | OUTSIDE | NO
+d=1000 | 400 | 6.907755 | 6.907755 | 0.27652818 | -1.6257919 | OUTSIDE | NO
+d=exp(40) | 400 | 40.0 | 40.0 | -27.547067 | -3.3820266 | PASS | YES
+d=loglog(n) | 400 | 1.920665 | 1.920665 | 1.4327875 | -0.34581874 | OUTSIDE | NO
+p=1/log(n) | 400 | 914.2085 | 912.716 | -891.36768 | -6.511008 | PASS | YES
+p=n^-0.5 | 400 | 460.517 | 460.517 | -440.73367 | -5.825497 | PASS | YES
+p=n^-0.9 | 400 | 92.1034 | 92.1034 | -77.148374 | -4.2160591 | PASS | YES
+p=n^-0.99 | 400 | 9.21034 | 9.21034 | -1.1630482 | -1.913474 | PASS | NO
+EXPLICIT worst constant (135/8)*40^3*exp(-15) = 0.3303745061419718514411979
+THRESHOLD d=exp(40), p just below .2: k= 401.0 ck= 20.42980869 B= 8.248152156e-6
+ALPHA normalized centre at log(d)= 3.912023 : 0.729755726901 ; epsilon=1 normalized error= 0.12781111
+ALPHA normalized centre at log(d)= 4.60517 : 0.735009400938 ; epsilon=1 normalized error= 0.10857362
+ALPHA normalized centre at log(d)= 40 : 0.915449334133 ; epsilon=1 normalized error= 0.0125
+ALPHA normalized centre at log(d)= 100 : 0.957016826335 ; epsilon=1 normalized error= 0.005
+ALPHA normalized centre at log(d)= 1000 : 0.99339909754 ; epsilon=1 normalized error= 0.0005
+ALPHA normalized centre at log(d)= 10000 : 0.999109651245 ; epsilon=1 normalized error= 5e-05
+SYMBOLIC d=loglog(n), log(d)= 40 : limiting ck= 40 limiting log(B)= -27.5470672277 ; proved uniform log(B) upper= -1.1075284009
+SYMBOLIC d=loglog(n), log(d)= 50 : limiting ck= 50 limiting log(B)= -36.8776366026 ; proved uniform log(B) upper= -4.18809774696
+SYMBOLIC d=loglog(n), log(d)= 100 : limiting ck= 100 limiting log(B)= -84.7981950797 ; proved uniform log(B) upper= -20.8586562053
+SYMBOLIC d=loglog(n), log(d)= 1000 : limiting ck= 1000 limiting log(B)= -977.890439802 ; proved uniform log(B) upper= -351.450900926
+DENSE ADDITIVE ADVERSARY p=1/log(n), log10(n)= 40 : log E[X_k] upper/k= -0.277272336808 at k=ceil(Frieze centre-.25/p); stronger additive lower bound excluded
+DENSE ADDITIVE ADVERSARY p=1/log(n), log10(n)= 100 : log E[X_k] upper/k= -0.329607510379 at k=ceil(Frieze centre-.25/p); stronger additive lower bound excluded
+DENSE ADDITIVE ADVERSARY p=1/log(n), log10(n)= 400 : log E[X_k] upper/k= -0.36075204609 at k=ceil(Frieze centre-.25/p); stronger additive lower bound excluded
+FIXED DEGREE lambda=1.1: isolated_fraction= 0.3328710837 > target_fraction= 0.173291236
+COUNTS {"assertions": 203412, "global_probability_checks": 84, "graphs": 33868, "local_probability_checks": 112, "ordered_valid_families": 1661, "parameter_points": 43, "rational_Q_chains": 248, "split_ratios": 121104}
+ALL IMPLEMENTED CHECKS PASSED; elapsed_seconds= 78.747
+These checks supplement the analytic referee proof; they do not certify bibliographic completeness or replace an asymptotic proof.

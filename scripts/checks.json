@@ -1,0 +1,289 @@
+{
+  "assignment": "primary",
+  "seed": 3040457,
+  "arithmetic": "exact integers and fractions; mpmath 80+ digits",
+  "scope": "Exhaustive graphs n<=6, no claim of exhaustive n=40 computation.",
+  "exhaustive": {
+    "total_graphs": 33868,
+    "by_n": [
+      {
+        "n": 0,
+        "graphs": 1,
+        "bicliques": 0,
+        "nonstars": 0,
+        "deficit_histogram": {
+          "0": 1
+        }
+      },
+      {
+        "n": 1,
+        "graphs": 1,
+        "bicliques": 0,
+        "nonstars": 0,
+        "deficit_histogram": {
+          "1": 1
+        }
+      },
+      {
+        "n": 2,
+        "graphs": 2,
+        "bicliques": 1,
+        "nonstars": 0,
+        "deficit_histogram": {
+          "1": 1,
+          "2": 1
+        }
+      },
+      {
+        "n": 3,
+        "graphs": 8,
+        "bicliques": 6,
+        "nonstars": 0,
+        "deficit_histogram": {
+          "1": 1,
+          "2": 6,
+          "3": 1
+        }
+      },
+      {
+        "n": 4,
+        "graphs": 64,
+        "bicliques": 25,
+        "nonstars": 3,
+        "deficit_histogram": {
+          "1": 1,
+          "2": 37,
+          "3": 25,
+          "4": 1
+        }
+      },
+      {
+        "n": 5,
+        "graphs": 1024,
+        "bicliques": 90,
+        "nonstars": 25,
+        "deficit_histogram": {
+          "1": 1,
+          "2": 282,
+          "3": 650,
+          "4": 90,
+          "5": 1
+        }
+      },
+      {
+        "n": 6,
+        "graphs": 32768,
+        "bicliques": 301,
+        "nonstars": 130,
+        "deficit_histogram": {
+          "1": 1,
+          "2": 2593,
+          "3": 21602,
+          "4": 8270,
+          "5": 301,
+          "6": 1
+        }
+      }
+    ],
+    "independent_recursive_cross_checks": 85,
+    "K33": {
+      "tau": 1,
+      "alpha": 3,
+      "gap_from_star_optimum": 2,
+      "edge_disjoint_C4_packing": 1
+    }
+  },
+  "elapsed_seconds": 55.135,
+  "rational_lemmas": {
+    "adjacent_ratio_checks": 61504,
+    "exact_rational_tail_checks": 228
+  },
+  "numerical": {
+    "finite_tail_checks": [
+      {
+        "n": 1000,
+        "p": "0.2",
+        "k": 100,
+        "ck": 5.094715384067004,
+        "B": 0.19102043975699964,
+        "direct_sum_divided_by_F": 1.2007793127992092,
+        "geometric_bound_divided_by_F": 1.2361251744106132,
+        "log_probability_bound": -782.435309944371
+      },
+      {
+        "n": 2000,
+        "p": "0.1",
+        "k": 240,
+        "ck": 9.698439656903712,
+        "B": 0.00044021664233596046,
+        "direct_sum_divided_by_F": 1.0003768515174005,
+        "geometric_bound_divided_by_F": 1.0004404105183755,
+        "log_probability_bound": -2291.484860420433
+      },
+      {
+        "n": 5000,
+        "p": "0.05",
+        "k": 500,
+        "ck": 11.440196850442565,
+        "B": 7.136127230851367e-05,
+        "direct_sum_divided_by_F": 1.0000631533844733,
+        "geometric_bound_divided_by_F": 1.000071366365103,
+        "log_probability_bound": -4777.397267368952
+      },
+      {
+        "n": 10000,
+        "p": "0.01",
+        "k": 2500,
+        "ck": 12.307856816094414,
+        "B": 1.2917924391112486e-05,
+        "direct_sum_divided_by_F": 1.0000096525183397,
+        "geometric_bound_divided_by_F": 1.000012918091266,
+        "log_probability_bound": -25776.072319882554
+      }
+    ],
+    "explicit_B_bound_at_L40": 0.33037450614197184,
+    "hostile_parameter_paths": [
+      {
+        "log_n": 100.0,
+        "path": "d_loglog_n",
+        "log_d": 1.5271796258079011,
+        "log_B": 1.1521026034090418,
+        "ck": 1.5271796258079011,
+        "log_F_upper_divided_by_k": -0.11656983302024912,
+        "hypotheses_hold": false
+      },
+      {
+        "log_n": 100.0,
+        "path": "d_log_n",
+        "log_d": 4.605170185988092,
+        "log_B": 1.3629409387247644,
+        "ck": 4.605170185988092,
+        "log_F_upper_divided_by_k": -1.2203268063678465,
+        "hypotheses_hold": false
+      },
+      {
+        "log_n": 100.0,
+        "path": "d_n_0.1",
+        "log_d": 10.0,
+        "log_B": -1.7059378599760966,
+        "ck": 10.0,
+        "log_F_upper_divided_by_k": -1.995732273553991,
+        "hypotheses_hold": true
+      },
+      {
+        "log_n": 100.0,
+        "path": "d_n_0.5",
+        "log_d": 50.0,
+        "log_B": -36.87763660259567,
+        "ck": 50.0,
+        "log_F_upper_divided_by_k": -3.6051701859880914,
+        "hypotheses_hold": true
+      },
+      {
+        "log_n": 100.0,
+        "path": "p_1_log_n",
+        "log_d": 95.39482981401191,
+        "log_B": -79.30305650515305,
+        "ck": 93.92847250772425,
+        "log_F_upper_divided_by_k": -4.246171562723916,
+        "hypotheses_hold": true
+      },
+      {
+        "log_n": 1000.0,
+        "path": "d_loglog_n",
+        "log_d": 1.9326447339160655,
+        "log_B": 1.439237779676392,
+        "ck": 1.9326447339160655,
+        "log_F_upper_divided_by_k": -0.35203657388747733,
+        "hypotheses_hold": false
+      },
+      {
+        "log_n": 1000.0,
+        "path": "d_log_n",
+        "log_d": 6.907755278982137,
+        "log_B": 0.2765281811016777,
+        "ck": 6.907755278982137,
+        "log_F_upper_divided_by_k": -1.625791914476011,
+        "hypotheses_hold": false
+      },
+      {
+        "log_n": 1000.0,
+        "path": "d_n_0.1",
+        "log_d": 100.0,
+        "log_B": -84.79819507966583,
+        "ck": 100.0,
+        "log_F_upper_divided_by_k": -4.298317366548036,
+        "hypotheses_hold": true
+      },
+      {
+        "log_n": 1000.0,
+        "path": "d_n_0.5",
+        "log_d": 500.0,
+        "log_B": -479.9698813436115,
+        "ck": 500.0,
+        "log_F_upper_divided_by_k": -5.907755278982137,
+        "hypotheses_hold": true
+      },
+      {
+        "log_n": 1000.0,
+        "path": "p_1_log_n",
+        "log_d": 993.0922447210179,
+        "log_B": -970.0025704195529,
+        "ck": 991.5989602947433,
+        "log_F_upper_divided_by_k": -6.593470735276565,
+        "hypotheses_hold": true
+      },
+      {
+        "log_n": 10000.0,
+        "path": "d_loglog_n",
+        "log_d": 2.2203268063678463,
+        "log_B": 1.564060864986935,
+        "ck": 2.2203268063678463,
+        "log_F_upper_divided_by_k": -0.49080157568539995,
+        "hypotheses_hold": false
+      },
+      {
+        "log_n": 10000.0,
+        "path": "d_log_n",
+        "log_d": 9.210340371976184,
+        "log_B": -1.1630482216046647,
+        "ck": 9.210340371976184,
+        "log_F_upper_divided_by_k": -1.9134739869277917,
+        "hypotheses_hold": true
+      },
+      {
+        "log_n": 10000.0,
+        "path": "d_n_0.1",
+        "log_d": 1000.0,
+        "log_B": -977.8904398019336,
+        "ck": 1000.0,
+        "log_F_upper_divided_by_k": -6.600902459542082,
+        "hypotheses_hold": true
+      },
+      {
+        "log_n": 10000.0,
+        "path": "d_n_0.5",
+        "log_d": 5000.0,
+        "log_B": -4973.062126064631,
+        "ck": 5000.0,
+        "log_F_upper_divided_by_k": -8.210340371976184,
+        "hypotheses_hold": true
+      },
+      {
+        "log_n": 10000.0,
+        "path": "p_1_log_n",
+        "log_d": 9990.789659628024,
+        "log_B": -9960.775246466575,
+        "ck": 9989.290674802665,
+        "log_F_upper_divided_by_k": -8.902516094086463,
+        "hypotheses_hold": true
+      }
+    ],
+    "fixed_degree_counterexample": {
+      "c": 1.1,
+      "isolated_fraction": 0.33287108369807955,
+      "proposed_deficit_fraction": 0.1732912360078634
+    }
+  },
+  "all_checks_passed": true
+}

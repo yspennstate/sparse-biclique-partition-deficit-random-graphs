@@ -1,0 +1,450 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,caption,placeins,microtype,xurl}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small,labelfont=bf,skip=7pt}
+\setlength{\emergencystretch}{1.5em}
+
+\hypersetup{
+  pdftitle={The biclique partition deficit of sparse random graphs},
+  pdfauthor={Yitzchak Shmalo},
+  pdfsubject={Uniform first-order biclique partition asymptotic for sparse Erdos-Renyi random graphs}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+
+\title{The biclique partition deficit of sparse random graphs}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{05C80, 05C70, 05D40}
+\keywords{biclique partition number, random graphs, sparse regime, independence number, Graham--Pollak}
+
+\begin{document}
+
+\begin{abstract}
+Let $\tau(G)$ denote the biclique partition number of a finite simple graph $G$, the minimum number of edge-disjoint nonempty complete bipartite subgraphs partitioning $E(G)$.
+For every edge-probability sequence $p = p(n) \to 0$ with $np \to \infty$, we prove that the biclique partition deficit satisfies $n - \tau(G(n, p)) = (1 + o(1)) 2\log(np)/p$ in probability.
+This resolves the sparse asymptotic conjectured by Chung and Peng uniformly across the entire vanishing-density regime with diverging average degree.
+The upper bound on $n - \tau$ follows from an explicit finite tail estimate obtained after star removal by retaining the $q^4$ binomial tail in the weighted count of nonstar bicliques; the matching lower bound uses the classical sparse independence-number asymptotic together with $\tau(G) \le n - \alpha(G)$.
+We also establish the sharp deterministic bound $0 \le n - \alpha(G) - \tau(G) \le e_4(G)/4$ and show why $np \to \infty$ cannot be dropped.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+The \emph{biclique partition number} $\tau(G)$ of a finite simple graph $G$ is the minimum number of edge-disjoint nonempty complete bipartite subgraphs (bicliques, not necessarily induced) whose edge sets partition $E(G)$, with $\tau(G) = 0$ if $E(G) = \varnothing$.
+A biclique is a \emph{star} if at least one of its two vertex classes has size $1$, and a \emph{nonstar biclique} if both classes have size at least $2$.
+For every $n$-vertex graph $G$ with independence number $\alpha(G)$, ordering the $n - \alpha(G)$ vertices outside a maximum independent set and assigning each edge to its first endpoint in that order partitions $E(G)$ into at most $n - \alpha(G)$ stars, yielding the universal upper bound $\tau(G) \le n - \alpha(G)$, or equivalently $n - \tau(G) \ge \alpha(G)$.
+
+For the Erd\H{o}s--R\'enyi random graph $G(n, p)$, Chung and Peng~\cite{CP2016} (Section~7, Conjecture~2) conjectured that $\tau(G(n, p)) = n - (1 + o(1)) 2\log(np)/p$ with high probability in the sparse regime (having proved $n - c(\log_{1/p} n)^{3+\varepsilon} \le \tau(G(n, p)) \le n - (2 + o(1))\log_{1/(1-p)} n$ for fixed $0 < p \le 1/2$).
+Alon~\cite{Alon2015} (Theorem~1.2) established the order $n - \tau(G(n, p)) = \Theta(\log(np)/p)$ for $2/n \le p \le c$ (and an exact variational formula for $p = o(n^{-7/8})$ in Proposition~1.3; note that Alon's earlier paper~\cite{Alon1997} concerns bounded-multiplicity coverings of $K_n$ rather than $G(n, p)$).
+Bohman and Hofstad~\cite{BH2024} (Theorem~1(i)) proved the stronger exact equality $\tau(G(n, p)) = n - \alpha(G(n, p))$ with high probability for fixed $0 < p < p_0$ (where $p_0 \approx 0.285$ is the real root of $4x^3 - 7x^2 + 5x - 1 = 0$) and for fixed negative powers $p = n^{\gamma}$ with $-1/3 < \gamma < 0$.
+
+Here we resolve the first-order asymptotic of the biclique partition deficit $n - \tau(G(n, p))$ uniformly across \emph{every} sequence $p = p(n) \to 0$ satisfying $np \to \infty$.
+Throughout, all logarithms are natural, and an event holds \emph{with high probability} if its probability tends to $1$ as $n \to \infty$.
+
+\begin{theorem}\label{thm:main}
+For every sequence $p = p(n) \to 0$ with $np \to \infty$,
+\[
+\frac{n - \tau(G(n, p))}{2\log(np)/p} \xrightarrow{\Prob} 1 \qquad (n \to \infty).
+\]
+\end{theorem}
+
+The heart of Theorem~\ref{thm:main} is the following explicit finite upper-tail inequality for $n - \tau(G(n, p))$, which requires no polynomial lower bound on $np$ and depends solely on $p \le 1/5$ and $d = np \ge e^{40}$.
+
+\begin{theorem}\label{thm:explicit}
+Let $0 < p \le 1/5$, $d = np \ge e^{40}$, $L = \log d$, and $k = \lceil 2L/p \rceil$.
+Then $4 \le k \le n$ and
+\begin{equation}\label{eq:explicit}
+\Prob\bigl\{n - \tau(G(n, p)) \ge k\bigr\}
+\le 2 \exp\!\left\{-k\left(\log(2L) - 1 - \frac{p}{2}\right)\right\}.
+\end{equation}
+\end{theorem}
+
+Intuitively, why does our proof hold uniformly for every vanishing $p$ with $np \to \infty$—including slow degrees such as $np = \log\log n$ and intermediate densities such as $p = 1/\log n$—without splitting into regimes?
+Following the star-removal reduction of Bohman and Hofstad~\cite{BH2024} (Lemmas~2, 7, and~8), deleting the center of each star in a partition of size at most $n - k$ reduces the event $\{n - \tau(G) \ge k\}$ to the existence of an induced subgraph on $t = k + r$ vertices ($r \ge 0$) whose edges partition into at most $r$ nonstar bicliques.
+In $G(t, p)$, the probability of a single edge-disjoint nonstar family of $s \le r$ bicliques carries the factor $(1 - p)^{\binom{t}{2}} q^{\sum |E(B)|}$, where $q = p/(1-p)$ is the edge odds.
+Every nonstar biclique has at least $2$ vertices on \emph{both} sides, so summing $q^{|E(B)|}$ over all nonstar bicliques on $[t]$ starts at $j = 2$ on the larger side—retaining a sharp $q^4$ binomial tail $Q_t(q) \le \frac{1}{2}(tq)^4 e^{bt}$ (Lemma~\ref{lem:Q}) instead of the coarser $(1+q^2)^t$ bound without the $q^4$ prefactor.
+At the independence scale $k \approx 2(\log d)/p$, we have $kq \approx 2 \log d$, so the per-biclique penalty $(kq)^4 \approx 16 (\log d)^4$ grows only polylogarithmically in $d = np$—completely overwhelmed by the exponential edge-absence factor $e^{-(11/8)\log d} = d^{-11/8}$ as soon as $d \ge e^{40}$.
+
+We also record a sharp deterministic inequality relating $\tau$, $\alpha$, and $e_4(G)$ (the number of edges of $G$ lying on at least one $4$-cycle), which simultaneously explains why very slow-degree paths also follow from elementary $4$-cycle counting.
+
+\begin{proposition}\label{prop:cycles}
+Every finite simple $n$-vertex graph $G$ satisfies
+\[
+0 \le n - \alpha(G) - \tau(G) \le \frac{e_4(G)}{4}.
+\]
+In particular, $\tau(G) = n - \alpha(G)$ whenever $G$ is $C_4$-free.
+The coefficient $1/4$ is sharp, attained by every disjoint union of $4$-cycles.
+\end{proposition}
+
+\begin{example}\label{ex:small}
+For $G = C_4$, $\tau(C_4) = 1$, $\alpha(C_4) = 2$, and $e_4(C_4) = 4$, giving $n - \alpha - \tau = 1 = e_4/4$.
+On the other hand, for $G = K_{3,3}$, $\tau(K_{3,3}) = 1$ and $\alpha(K_{3,3}) = 3$, so $n - \alpha - \tau = 2$, whereas any two $4$-cycles in $K_{3,3}$ share an edge (so the maximum edge-disjoint $4$-cycle packing number is $\nu_4(K_{3,3}) = 1 < 2$).
+Thus $e_4(G)/4$ in Proposition~\ref{prop:cycles} cannot be replaced by $\nu_4(G)$.
+\end{example}
+
+The paper is organized as follows.
+Section~\ref{sec:peel} proves the star-removal lemma, the sharp $q^4$-tail weighted biclique count $Q_t(q)$, and the local nonstar-partition probability bound.
+Section~\ref{sec:explicit} establishes the finite geometric-series tail bound (Proposition~\ref{prop:finite}) and proves Theorem~\ref{thm:explicit}.
+Section~\ref{sec:conclude} combines Theorem~\ref{thm:explicit} with Frieze's sparse independence-number theorem~\cite{Frieze1990} (plus a short second-moment check for $p > (\log n)^{-3}$) to prove Theorem~\ref{thm:main}.
+Section~\ref{sec:det} proves Proposition~\ref{prop:cycles}, shows why $np \to \infty$ cannot be dropped, and compares our uniform bound with previously accessible paths.
+Section~\ref{sec:comp} summarizes exact small-graph enumerations and finite tail checks, Section~\ref{sec:open} discusses open questions, and Appendix~\ref{app:symbols} collects the notation.
+
+\section{Star removal and the retained two-vertex tail}\label{sec:peel}
+
+We start with the deterministic star-peeling reduction (cf.~\cite{BH2024}, Lemma~2).
+
+\begin{lemma}[Star removal]\label{lem:peel}
+If an $n$-vertex graph $G$ satisfies $\tau(G) \le n - k$ for an integer $k \ge 0$, then there exists an integer $r \ge 0$ and an induced subgraph $H$ of $G$ on $t = k + r$ vertices whose edge set partitions into at most $r$ nonstar bicliques.
+\end{lemma}
+
+\begin{proof}
+Start with an edge partition of $G$ into $m \le n - k$ nonempty bicliques.
+As long as the current partition contains a star, delete its center vertex from the graph, restrict every biclique in the partition to the remaining vertices, and discard any empty members.
+Each deletion removes $1$ vertex and eliminates at least the chosen star (while every surviving restriction remains a biclique).
+After $s$ deletions, there remain $n - s$ vertices and at most $m - s$ bicliques; hence $s \le m$ and the final induced subgraph $H$ has $t = n - s \ge n - m \ge k$ vertices.
+Setting $r = t - k \ge 0$, the remaining partition of $E(H)$ consists solely of nonstar bicliques and has at most $m - (n - t) \le t - k = r$ members (allowing $E(H) = \varnothing$ and an empty partition).
+\end{proof}
+
+For an integer $t \ge 0$ and real $q > 0$, define the weighted count of unordered nonstar bicliques on $[t]$ by
+\[
+Q_t(q) = \sum_{\substack{B \text{ nonstar biclique} \\ V(B) \subseteq [t]}} q^{|E(B)|},
+\]
+where $Q_t(q) = 0$ for $t < 4$.
+The next lemma preserves the $q^4$ binomial tail coming from the second vertex on the larger side of every nonstar biclique.
+
+\begin{lemma}[Weighted nonstar count with $q^4$ tail]\label{lem:Q}
+For every $0 < q \le 1/4$ and every integer $t \ge 4$,
+\begin{align}
+Q_t(q)
+&\le 2\binom{t}{2} \sum_{j=2}^{t-2} \binom{t-2}{j} q^{2j} \label{eq:tail} \\
+&\le \frac{t(t-1)(t-2)(t-3)}{2}\,q^4 (1 + q^2)^{t-4}
+\le \frac{(tq)^4}{2}\,\exp\bigl(t \log(1 + q^2)\bigr). \label{eq:Q}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Consider a nonstar biclique on a fixed subset of $m$ vertices ($4 \le m \le t$) with smaller side size $j \in \{2, \dots, \lfloor m/2 \rfloor\}$.
+Putting $U_j = \binom{m}{j} q^{j(m-j)}$, for $j \ge 3$ and $h = m - 2j \ge 0$ we have
+\[
+\frac{U_j}{U_{j-1}}
+= \frac{m - j + 1}{j}\,q^{m - 2j + 1}
+= \frac{j + h + 1}{j}\,q^{h+1}
+\le (h + 2) q^{h+1}
+\le 2q \le \frac{1}{2},
+\]
+because $j \ge 3$ gives $(j + h + 1)/j \le h + 2$, and $(h + 2) q^h$ decreases with $h \ge 0$ since $((h+3)/(h+2)) q \le 3q/2 \le 3/8 < 1$.
+Therefore $\sum_{j=2}^{\lfloor m/2 \rfloor} U_j \le 2 U_2 = 2\binom{m}{2} q^{2(m-2)}$.
+Counting each biclique by choosing its $m$-vertex support and its smaller side (which counts equal splits twice and only increases the sum) gives
+\[
+Q_t(q) \le \sum_{m=4}^t \binom{t}{m}\,2\binom{m}{2} q^{2(m-2)}
+= 2\binom{t}{2} \sum_{j=2}^{t-2} \binom{t-2}{j} q^{2j},
+\]
+substituting $j = m - 2$ and $\binom{t}{m}\binom{m}{2} = \binom{t}{2}\binom{t-2}{m-2}$, which proves~\eqref{eq:tail}.
+
+For any integer $M \ge 2$ and real $x \ge 0$, using $\binom{M}{j} \le \binom{M}{j}\binom{j}{2} = \binom{M}{2}\binom{M-2}{j-2}$ for all $2 \le j \le M$ yields
+\[
+\sum_{j=2}^M \binom{M}{j} x^j \le \binom{M}{2} x^2 (1 + x)^{M-2}.
+\]
+Applying this with $M = t - 2$ and $x = q^2$ gives the first inequality in~\eqref{eq:Q}, and enlarging $t(t-1)(t-2)(t-3) \le t^4$ and $(1 + q^2)^{t-4} \le (1 + q^2)^t = \exp(t\log(1 + q^2))$ gives the second.
+\end{proof}
+
+\begin{lemma}[Local nonstar-partition bound]\label{lem:local}
+For every $0 < p < 1$, every integer $t \ge 0$, and every integer $r \ge 0$, with $q = p/(1 - p)$, the probability that $E(G(t, p))$ partitions into at most $r$ nonstar bicliques is at most
+\begin{equation}\label{eq:local}
+(1 - p)^{\binom{t}{2}} \bigl(1 + Q_t(q)\bigr)^r.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each $0 \le s \le r$, consider any ordered $s$-tuple $(B_1, \dots, B_s)$ of edge-disjoint nonstar bicliques on $[t]$.
+Writing $M = \sum_{i=1}^s |E(B_i)|$, the probability that $G(t, p)$ has edge set exactly $\bigcup_{i=1}^s E(B_i)$ is $p^M (1 - p)^{\binom{t}{2} - M} = (1 - p)^{\binom{t}{2}} q^M$.
+Summing over all valid ordered edge-disjoint $s$-tuples gives at most $(1 - p)^{\binom{t}{2}} Q_t(q)^s$, because expanding $Q_t(q)^s$ contains every valid ordered $s$-tuple with its exact weight $q^M$ plus additional nonnegative terms for overlapping tuples.
+Summing over $0 \le s \le r$ (with $s = 0$ accounting for the edgeless graph) and using $\sum_{s=0}^r Q_t(q)^s \le \sum_{s=0}^r \binom{r}{s} Q_t(q)^s = (1 + Q_t(q))^r$ proves~\eqref{eq:local}.
+\end{proof}
+
+\section{Finite tail bound and proof of Theorem~\ref{thm:explicit}}\label{sec:explicit}
+
+Set $a = -\log(1 - p)$, $b = \log(1 + q^2)$, and let $F_{n,k} = \binom{n}{k} (1 - p)^{\binom{k}{2}} = \binom{n}{k} e^{-a\binom{k}{2}}$ be the expected number of independent $k$-sets in $G(n, p)$.
+
+\begin{proposition}\label{prop:finite}
+Suppose $0 < p \le 1/5$ and $4 \le k \le n$.
+Set $q = p / (1 - p)$, $a = -\log(1 - p)$, $b = \log(1 + q^2)$, and define
+\[
+c = \frac{a}{2} - b, \qquad
+C = 1 + \frac{(kq)^4}{2}, \qquad
+B = \frac{n}{k}\, C \exp\bigl(-a(k - 1/2) + bk\bigr).
+\]
+If $ck \ge 4$ and $B < 1$, then
+\begin{equation}\label{eq:finite}
+\Prob\bigl\{n - \tau(G(n, p)) \ge k\bigr\} \le \frac{F_{n,k}}{1 - B}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Lemmas~\ref{lem:peel} and~\ref{lem:local} and a union bound over all subsets of size $t = k + r$ ($0 \le r \le n - k$),
+\[
+\Prob\bigl\{n - \tau(G(n, p)) \ge k\bigr\}
+\le \sum_{r=0}^{n-k} \binom{n}{k+r} e^{-a\binom{k+r}{2}} \bigl(1 + Q_{k+r}(q)\bigr)^r.
+\]
+For $t = k + r \ge k \ge 4$, since $(t/k)^4 e^{bt} \ge 1$, Lemma~\ref{lem:Q} gives
+\[
+1 + Q_t(q) \le 1 + \frac{(kq)^4}{2}\left(\frac{t}{k}\right)^4 e^{bt}
+\le C\left(1 + \frac{r}{k}\right)^4 e^{b(k+r)}.
+\]
+Combining $\binom{n}{k+r}/\binom{n}{k} \le (n/k)^r$ with $\binom{k+r}{2} - \binom{k}{2} = r(k - 1/2) + r^2/2$, the $r$-th summand divided by $F_{n,k}$ is at most
+\[
+\left[B\left(1 + \frac{r}{k}\right)^4 e^{-cr}\right]^r
+\]
+(interpreted as $1$ at $r = 0$).
+Since $4\log(1 + r/k) \le 4r/k \le cr$ by the assumption $ck \ge 4$, the bracket is at most $B < 1$ for every $r \ge 1$.
+Summing the geometric series $\sum_{r=0}^{\infty} B^r = (1 - B)^{-1}$ yields~\eqref{eq:finite}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:explicit}]
+By hypothesis, $p \le 1/5$, $d = np \ge e^{40}$, and $L = \log d \ge 40$.
+The ceiling $k = \lceil 2L/p \rceil$ obeys $2L/p \le k \le (2L + p)/p$, so $k \ge 400 \ge 4$ and $k / n \le (2L + p)/d \le (2L + 1/5)e^{-L} < 1$, giving $4 \le k \le n$.
+Because $p \le 1/5$, we have $q = p/(1 - p) \le \frac{5}{4} p$, $a = -\log(1 - p) \ge p$, and
+\[
+b = \log(1 + q^2) \le q^2 \le \frac{25}{16}\,p^2 \le \frac{5}{16}\,p.
+\]
+Consequently $c = a/2 - b \ge \frac{3}{16}\,p$ and $a - b \ge \frac{11}{16}\,p$, whence $ck \ge \frac{3}{8}\,L \ge 15 > 4$.
+Moreover, since $L \ge 40 \ge 1$,
+\[
+kq \le \frac{2L + p}{1 - p} \le \frac{5}{2} L + \frac{1}{4} \le \frac{11}{4}\,L,
+\qquad
+C = 1 + \frac{(kq)^4}{2} \le \left(1 + \frac{11^4}{512}\right) L^4 < 30 L^4,
+\]
+and $e^{a/2} = (1 - p)^{-1/2} \le \sqrt{5/4} < 9/8$.
+Using $n/k \le d / (2L)$ and $(a - b)k \ge \frac{11}{8} L$, we obtain
+\begin{equation}\label{eq:Bexplicit}
+B \le \frac{d}{2L} \cdot 30 L^4 \cdot \frac{9}{8} \cdot d^{-11/8}
+= \frac{135}{8}\,L^3 e^{-3L/8}.
+\end{equation}
+The right-hand side of~\eqref{eq:Bexplicit} is strictly decreasing for $L \ge 8$; at $L = 40$ it equals $1{,}080{,}000\, e^{-15} < 1/2$ (certified rationally by $\sum_{j=0}^{16} 15^j / j! > 2{,}160{,}000$).
+Finally, $\binom{n}{k} \le (en/k)^k$, $n/k \le d/(2L)$, and $a \ge p$ yield
+\[
+F_{n,k} \le \left(\frac{en}{k}\,e^{-p(k-1)/2}\right)^k
+\le \left(\frac{ed}{2L}\,e^{-L + p/2}\right)^k
+= \exp\!\left\{-k\left(\log(2L) - 1 - \frac{p}{2}\right)\right\}.
+\]
+Applying Proposition~\ref{prop:finite} with $(1 - B)^{-1} < 2$ proves~\eqref{eq:explicit}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:conclude}
+
+To match Theorem~\ref{thm:explicit} from below, we invoke the classical sparse independence-number theorem of Frieze~\cite{Frieze1990} in its first-order form:
+\begin{equation}\label{eq:alpha}
+p \to 0,\ np \to \infty \quad \Longrightarrow \quad \frac{\alpha(G(n, p))}{2\log(np)/p} \xrightarrow{\Prob} 1.
+\end{equation}
+Only the first-order asymptotic~\eqref{eq:alpha} is used; no additive second-order refinement is needed.
+(For completeness, we note in Remark~\ref{rem:densealpha} below that in the denser vanishing range $p > (\log n)^{-3}$, where $p\log^2(np)$ need not tend to $0$, an elementary five-line second-moment calculation already supplies the lower bound $\alpha(G(n, p)) \ge (2 - \delta)\log(np)/p$ with high probability, so~\eqref{eq:alpha} is only needed for $p \le (\log n)^{-3}$.)
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For every graph $G$, the star-cover construction gives $n - \tau(G) \ge \alpha(G)$.
+Along any sequence $p = p(n) \to 0$ with $np \to \infty$, for all sufficiently large $n$ we have $p \le 1/5$ and $d = np \ge e^{40}$, so Theorem~\ref{thm:explicit} applies with $k = \lceil 2\log(np)/p \rceil$.
+Since $L = \log(np) \to \infty$ and $k \to \infty$, the right-hand side of~\eqref{eq:explicit} tends to $0$.
+Hence with high probability
+\[
+\alpha(G(n, p)) \le n - \tau(G(n, p)) < \left\lceil \frac{2\log(np)}{p} \right\rceil.
+\]
+Dividing by $2\log(np)/p$ and applying~\eqref{eq:alpha} proves $(n - \tau(G(n, p))) / (2\log(np)/p) \xrightarrow{\Prob} 1$.
+\end{proof}
+
+\begin{remark}[Second-moment check for $p > (\log n)^{-3}$]\label{rem:densealpha}
+When $p \to 0$ with $p > (\log n)^{-3}$, fix any $0 < \delta < 1$, set $a = -\log(1 - p)$ and $j = \lfloor (2 - \delta)\log n / a \rfloor = O((\log n)^4)$, and let $X$ count independent $j$-sets in $G(n, p)$.
+If $w_i$ is the hypergeometric probability that two uniform $j$-sets intersect in $i$ vertices, then $w_i \le \binom{j}{i}(j/(n-j))^i \le (j^2/(n-j))^i$, so
+\[
+\frac{\E X^2}{(\E X)^2} = \sum_{i=0}^j w_i e^{a\binom{i}{2}}
+\le 1 + \sum_{i=2}^j \left(\frac{j^2}{n - j}\,e^{aj/2}\right)^i
+= 1 + O\bigl((\log n)^8 n^{-\delta/2}\bigr) \longrightarrow 1.
+\]
+Chebyshev's inequality gives $\alpha(G(n, p)) \ge j$ with high probability; since $a \sim p$ and $\log(np) \sim \log n$, letting $\delta \downarrow 0$ yields the first-order lower bound directly in this range.
+\end{remark}
+
+\section{Deterministic bounds, necessity of $np \to \infty$, and regime comparison}\label{sec:det}
+
+We first prove the sharp deterministic inequality in Proposition~\ref{prop:cycles}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:cycles}]
+Let $B_1, \dots, B_{\tau}$ be a minimum biclique partition of $E(G)$, with side sizes $a_i \le b_i$ for each $B_i$.
+Replacing each $B_i$ by $a_i$ stars centered on its smaller side produces a star partition of $E(G)$ whose centers form a vertex cover of $G$, so $n - \alpha(G) \le \sum_{i=1}^{\tau} a_i = \tau(G) + \sum_{i=1}^{\tau} (a_i - 1)$.
+For a star, $a_i - 1 = 0$; for a nonstar biclique, $a_i, b_i \ge 2$, so $4(a_i - 1) \le a_i^2 \le a_i b_i = |E(B_i)|$, and every edge of $B_i$ lies on a $4$-cycle.
+Because the $B_i$ are edge-disjoint, summing over nonstar members gives $4(n - \alpha(G) - \tau(G)) \le \sum_{i : a_i \ge 2} |E(B_i)| \le e_4(G)$.
+Sharpness is witnessed by any disjoint union of $r$ copies of $C_4$, since each connected component contributes $1$ to $\tau$, $2$ to $\alpha$, and $4$ to $e_4$ (a nonempty biclique is connected and lies inside one component).
+\end{proof}
+
+Next we verify that the hypothesis $np \to \infty$ in Theorem~\ref{thm:main} cannot be omitted.
+Take $p = \lambda / n$ with $\lambda = 11/10$, and let $I$ count isolated vertices of $G(n, p)$.
+Since every isolated vertex lies outside every biclique in a minimum partition, $n - \tau(G(n, p)) \ge I$.
+With $u = (1 - p)^{n-1}$, we have $\E I = n u \sim n e^{-\lambda}$ and $\operatorname{Var}(I) = n u(1 - u) + n(n - 1) p (1 - p)^{2n - 3} = O(n)$, so $I / n \xrightarrow{\Prob} e^{-11/10} > 0.332$.
+Yet $(2\log(np)/p) / n = (2/\lambda)\log \lambda = (20/11)\log(11/10) < 0.174$, so the deficit $n - \tau$ is nearly twice as large as $2\log(np)/p$.
+
+Finally, we note how our uniform theorem compares with earlier arguments on specific paths (illustrated in Figure~\ref{fig:regimes}):
+\begin{itemize}
+\item On $p = 1/\log n$, even the coarser Bohman--Hofstad estimate $Q_t \le 2\binom{t}{2} e^{bt}$ (without the $q^4$ tail) gives bracket parameter $D = n k \exp(-a(k - 1/2) + bk)$ with $\log D = -\log n + 4\log\log n + O(1) \to -\infty$, already settling that path.
+\item On very slow-degree paths with $d^5 = o(n\log d)$ (such as $d = \log\log n$, $p = n^{-0.9}$, or $p = n^{-0.99}$), Proposition~\ref{prop:cycles} gives $0 \le (n - \tau) - \alpha \le e_4 / 4 \le X_4$, where $\E X_4 = 3\binom{n}{4} p^4 \le d^4/8 = o(\log d / p)$, so Markov's inequality and~\eqref{eq:alpha} already yield the first-order deficit there.
+\end{itemize}
+Retaining the $q^4$ tail in Lemma~\ref{lem:Q} unifies the entire domain $p \to 0$, $np \to \infty$ in a single finite inequality (Theorem~\ref{thm:explicit}) with no gaps between intermediate densities and slow degrees.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_sparse_regime_coverage.pdf}
+\caption{Sparse parameter regimes in $(\log_{10} n, \log_{10}(1/p))$ coordinates.
+Green marks the asymptotic domain $p \to 0$, $np \to \infty$ of Theorem~\ref{thm:main}; hatching marks the explicit finite tail region $p \le 1/5$, $np \ge e^{40}$ of Theorem~\ref{thm:explicit}; blue marks the fixed-power envelope $p = n^{\gamma}$ ($-1/3 < \gamma < 0$) where Bohman and Hofstad~\cite{BH2024} proved $\tau = n - \alpha$.
+Previously accessible paths ($p = 1/\log n$ and $d^5 = o(n\log d)$) and the excluded bounded-degree path $p = 1.1/n$ are marked.}
+\label{fig:regimes}
+\end{figure}
+
+\section{Exact small-graph enumerations and finite tail checks}\label{sec:comp}
+
+Two standalone Python verification scripts (\texttt{explore.py} and \texttt{independent\_audit.py}) check every finite combinatorial and algebraic inequality in Sections~\ref{sec:peel}--\ref{sec:det} using exact integer and rational arithmetic.
+Both scripts exhaustively enumerate all $33{,}868$ labeled simple graphs on $0$ through $6$ vertices (comparing edge-mask dynamic programming against an independent recursive exact-cover solver on $85$ graphs) and verify Lemma~\ref{lem:peel}, Lemma~\ref{lem:local}, and Proposition~\ref{prop:cycles} on every graph, together with all $1{,}661$ ordered edge-disjoint nonstar biclique families on $6$ vertices.
+In addition, exact rational arithmetic checks $121{,}104$ split-ratio steps $U_j / U_{j-1} \le 1/2$ at $q = 1/4$, $248$ rational tail chains in Lemma~\ref{lem:Q} ($4 \le t \le 60$, $p \in \{10^{-4}, 10^{-2}, 10^{-1}, 1/5\}$), $112$ local and $84$ global exact probability bounds, and five unreduced high-precision finite sums for Proposition~\ref{prop:finite}, totaling $203{,}427$ passing assertions in the independent suite with zero discrepancies.
+
+Figures~\ref{fig:tail} and~\ref{fig:checks} display the exact rational ratios for Lemma~\ref{lem:Q}, the decay of $B$ in~\eqref{eq:Bexplicit}, the scatter of $(e_4/4, n - \alpha - \tau)$ across all $33{,}868$ graphs through $6$ vertices, the $C_4$ and $K_{3,3}$ boundary graphs, the $p = 1.1/n$ isolated-vertex counterexample, and the verification counts.
+All finite computations serve strictly as numerical evidence supplementing the analytic proofs.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_two_vertex_tail_bound.pdf}
+\caption{Retained two-vertex tail and geometric reduction after star removal.
+Panel~(a) evaluates exact rational ratios $Q_t(q)/U_t$ (solid) and the intermediate sum~\eqref{eq:tail} divided by $U_t$ (dotted) across $4 \le t \le 60$ and $p \in \{10^{-4}, 10^{-2}, 10^{-1}, 1/5\}$.
+Panel~(b) compares the limiting $\log B$ against the proved envelope $\log(135/8) + 3\log L - 3L/8$ for $L \ge 40$.
+Panel~(c) verifies unreduced finite sums in Proposition~\ref{prop:finite} against $(1 - B)^{-1}$.}
+\label{fig:tail}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_exact_small_graphs_and_audit.pdf}
+\caption{Exact small graphs, sharpness witnesses, and verification coverage.
+Panel~(a) plots $(e_4/4, \Delta)$ with $\Delta = n - \alpha - \tau$ for all $33{,}868$ labeled graphs on $0 \le n \le 6$ vertices (all satisfying $0 \le \Delta \le e_4/4$).
+Panel~(b) contrasts $C_4$ ($\Delta = e_4/4 = 1$) with $K_{3,3}$ ($\Delta = 2 > 1 = \nu_4$).
+Panel~(c) compares the isolated-vertex fraction $e^{-1.1} \approx 0.333$ at $p = 1.1/n$ against $2\log(1.1)/1.1 \approx 0.173$.
+Panel~(d) summarizes check counts from both Python verification suites.}
+\label{fig:checks}
+\end{figure}
+
+\FloatBarrier
+
+\section{Open questions}\label{sec:open}
+
+Theorem~\ref{thm:main} settles the first-order asymptotic of $n - \tau(G(n, p))$ across the entire sparse regime $p \to 0$, $np \to \infty$.
+Three natural problems remain open:
+\begin{enumerate}
+\item Does the exact identity $\tau(G(n, p)) = n - \alpha(G(n, p))$ hold with high probability throughout $n^{-7/8} \ll p \le n^{-1/3}$ (bridging Alon's sparse variational formula~\cite{Alon2015} and Bohman--Hofstad's power range~\cite{BH2024})?
+\item What is the second-order (additive $O(1/p)$ or $O(\log\log(np)/p)$) asymptotic of $n - \tau(G(n, p)) - \alpha(G(n, p))$ in the transition window where $4$-cycles become dense?
+\item For fixed $p \in [p_0, 1)$ above the Bohman--Hofstad root $p_0 \approx 0.285$, does $\tau(G(n, p)) = n - (1 + o(1)) 2\log_{1/(1-p)} n$ hold, or does a nonstar biclique gain strictly exceed the independent-set deficit?
+\end{enumerate}
+
+\section*{Acknowledgements and funding}
+This paper builds directly on the prior work of Chung and Peng~\cite{CP2016} and Alon~\cite{Alon2015} on biclique partitions of random graphs. It also builds on Bohman and Hofstad~\cite{BH2024} (whose star-removal and weighted-counting framework underpins our proof) and Frieze~\cite{Frieze1990} on the sparse independence number, distinguishing what was previously known in the literature from the new contributions proved here (the retained $q^4$-tail estimate, the explicit finite bound in Theorem~\ref{thm:explicit}, the uniform sparse asymptotic across all $p \to 0, np \to \infty$, and the sharp deterministic $e_4/4$ inequality). Research, literature checks, and computational verification were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+All Python verification scripts (\texttt{explore.py} and \texttt{independent\_audit.py}), verification outputs, vector figures, and LaTeX source files are archived in the public repository \url{https://github.com/yspennstate/sparse-biclique-partition-deficit-random-graphs/tree/main} and in the companion Zenodo archive. No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper builds on the prior work of the human mathematicians cited in the references (including \cite{CP2016,Alon2015,BH2024,Frieze1990}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 6 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.1), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 4 Neon and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled literature checks, proof drafting, counterexample searches, exact-arithmetic Python enumeration scripts, and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled exposition revision, notation auditing, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and failed proofs, dead-end branches, and refuted candidate bounds (such as replacing $e_4/4$ by $\nu_4$) were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (published journal PDFs and public preprints), verifying external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed Python verification scripts combining exact integer and rational arithmetic across all 33868 labeled graph cases on $n \le 6$ vertices, 121104 split-ratio cases, and 248 rational tail cases through $t \le 60$ (exact arithmetic, tolerance $0$) alongside high-precision floating-point finite-sum checks (tolerance $10^{-12}$), re-deriving load-bearing numbers from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks and figures serve strictly as numerical evidence and not as a proof. The LaTeX manuscript, figures, symbol table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open questions remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\appendix
+
+\section{Table of symbols}\label{app:symbols}
+
+Table~\ref{tab:symbols} lists the main notation used in the paper and where each symbol is first introduced.
+
+\begin{table}[hbp]
+\centering
+\caption{Symbols used throughout the paper.}
+\label{tab:symbols}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.54\linewidth}p{0.16\linewidth}@{}}
+\toprule
+Symbol & Meaning & Where defined \\
+\midrule
+$G, E(G), G(n,p), n, p$ & Finite simple graph, edge set, Erd\H{o}s--R\'enyi graph, vertex count, edge probability & Section~\ref{sec:intro} \\
+$K_{a,b}, C_4, \tau(G), \alpha(G)$ & Complete bipartite graph, $4$-cycle, biclique partition and independence numbers & Section~\ref{sec:intro} \\
+$d, L = \log d$ & Expected degree parameter $d = np$ and its natural logarithm & Theorem~\ref{thm:explicit} \\
+$k, r, t = k + r$ & Deficit threshold $\lceil 2L/p \rceil$, nonstar count, reduced subgraph order & Theorem~\ref{thm:explicit}, Lemma~\ref{lem:peel} \\
+$q, a, b$ & Edge odds $p/(1-p)$, $-\log(1-p)$, and $\log(1+q^2)$ & Sections~\ref{sec:peel}--\ref{sec:explicit} \\
+$Q_t(q), U_t$ & Weighted nonstar biclique sum on $[t]$ and upper bound $(tq)^4 e^{bt}/2$ & Lemma~\ref{lem:Q} \\
+$F_{n,k}, c, C, B$ & $\binom{n}{k}(1-p)^{\binom{k}{2}}$ and geometric reduction constants & Proposition~\ref{prop:finite} \\
+$e_4(G), X_4, \nu_4(G)$ & Edges on a $4$-cycle, count of $4$-cycles, max edge-disjoint $4$-cycles & Sections~\ref{sec:intro}, \ref{sec:det} \\
+$\Delta(G), I, \gamma, \lambda$ & Gap $n - \alpha - \tau$, isolated count, density exponent, constant-degree parameter & Sections~\ref{sec:intro}, \ref{sec:det}--\ref{sec:comp} \\
+$\Prob, \E, H, h, w, m, s, M$ & Probability, expectation, induced subgraph, bipartition sizes, partition size, edge sum & Sections~\ref{sec:intro}--\ref{sec:peel} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+
+\bibitem{Alon1997}
+N. Alon,
+\emph{Neighborly families of boxes and bipartite coverings},
+in: The Mathematics of Paul Erd\H{o}s II, Algorithms and Combinatorics 14, Springer, 1997, 27--31.
+
+\bibitem{Alon2015}
+N. Alon,
+\emph{Bipartite decomposition of random graphs},
+J. Combin. Theory Ser. B 113 (2015), 220--235.
+
+\bibitem{BH2024}
+T. Bohman and J. Hofstad,
+\emph{A critical probability for biclique partition of G(n,p)},
+J. Combin. Theory Ser. B 166 (2024), 50--79, arXiv:2206.13490v4.
+
+\bibitem{CP2016}
+F. Chung and X. Peng,
+\emph{Decomposition of random graphs into complete bipartite graphs},
+SIAM J. Discrete Math. 30 (2016), no. 1, 296--310.
+
+\bibitem{Frieze1990}
+A. M. Frieze,
+\emph{On the independence number of random graphs},
+Discrete Math. 81 (1990), no. 2, 171--175.
+
+\bibitem{MathBrainRepo}
+Y. Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit 44fc2652c52c, \url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y. Shmalo,
+\emph{Math Brain},
+Zenodo, doi:10.5281/zenodo.24150837, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y. Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit adfee1819ee9, \url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}
